@@ -1,0 +1,34 @@
+inputs = ["../shokado/bento.h"]
+output_folder = "../shokado"
+remove_type_prefix = "SKD"
+remove_macro_prefix = "SKD_"
+remove_function_prefix = "skd_"
+imports_file = "imports.odin"
+package_name = "shokado"
+type_overrides = {
+	"SKDString" = "string"
+	"SKDBytes" = "[]byte"
+	"SKDWords" = "[]u32"
+}
+remove = [
+	// TODO: these fails to convert, research and report
+	"SKD_BITSET_BITS" 
+	"SKD"
+	"SKD_LLVMBC_NULL_NODE"
+	"SKD_LLVMBC_NOTHING"
+	"SKD_OFFSET_NONE"
+	"SKD_LENGTH_MAX"
+	"SKD_VEC_HEADER_SIZE"
+	"U"
+	"W"
+	"T"
+
+	"SKDOptBit"
+	"SKDOptFlags"
+]
+bit_setify = {
+	"SKDOptFlag" = "OptBit"
+}
+rename = {
+	"SKDOptFlag" = "OptFlags"
+}
